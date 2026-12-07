@@ -10,7 +10,7 @@ Widen the chat column and input box on web AI interfaces to 92% of the viewport 
 
 Requires [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
 
-- **GreasyFork (auto-update):** [Install Wider Gemini](https://greasyfork.org/scripts/552886-wider-gemini)
+- **GreasyFork (auto-update):** [Install WiderWebLLM (formerly Wider Gemini)](https://greasyfork.org/scripts/552886-wider-gemini)
 - **Manual:** Copy [wider-gemini.user.js](wider-gemini.user.js) into a new userscript and save.
 
 Hard-refresh (`Ctrl + F5`) any supported page after installing.
@@ -49,7 +49,7 @@ Hard-refresh (`Ctrl + F5`) any supported page after installing.
 
 需先安装 [Tampermonkey](https://www.tampermonkey.net/) 或 [Violentmonkey](https://violentmonkey.github.io/)。
 
-- **GreasyFork（推荐，自动更新）：** [安装脚本](https://greasyfork.org/scripts/552886-wider-gemini)
+- **GreasyFork（推荐，自动更新）：** [安装 WiderWebLLM（原加宽 Gemini）](https://greasyfork.org/scripts/552886-wider-gemini)
 - **手动安装：** 复制 [wider-gemini.user.js](wider-gemini.user.js) 内容，新建脚本粘贴保存。
 
 安装后按 `Ctrl + F5` 刷新对应网页即可生效。

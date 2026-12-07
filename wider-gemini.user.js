@@ -1,10 +1,10 @@
 // ==UserScript==
-// @name         Wider Gemini
-// @name:zh-CN   加宽 Gemini
+// @name         WiderWebLLM (formerly Wider Gemini)
+// @name:zh-CN   WiderWebLLM - 加宽 AI 对话区（原加宽 Gemini）
 // @namespace    http://tampermonkey.net/
-// @version      3.9
-// @description  Widen the content area on Gemini, ChatGPT, Claude, Yuanbao, Grok, DeepSeek and Qwen
-// @description:zh-CN  加宽 Gemini、ChatGPT、Claude、腾讯元宝、Grok、DeepSeek 和通义千问网页版的显示内容
+// @version      4.0
+// @description  Widen the conversation area on Gemini, ChatGPT, Claude, Yuanbao, Grok, DeepSeek and Qwen
+// @description:zh-CN  加宽 Gemini、ChatGPT、Claude、腾讯元宝、Grok、DeepSeek 和通义千问网页版的对话显示区域
 // @author       dean
 // @match        https://gemini.google.com/*
 // @match        https://chatgpt.com/*
@@ -28,7 +28,7 @@
 // @updateURL https://update.greasyfork.org/scripts/552886/Wider%20Gemini.meta.js
 // ==/UserScript==
 
-(function() {
+(function () {
     'use strict';
 
     const CONFIG = {
@@ -761,9 +761,9 @@
             style.textContent = customCSS;
             (document.head || document.documentElement).appendChild(style);
         }
-        console.log('Wider Gemini v3.9 applied.');
+        console.log('WiderWebLLM v3.9 applied.');
     } catch (e) {
-        console.error('Wider Gemini script error:', e);
+        console.error('WiderWebLLM script error:', e);
     }
 })();
 
