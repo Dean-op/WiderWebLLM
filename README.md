@@ -29,13 +29,12 @@ Hard-refresh (`Ctrl + F5`) any supported page after installing.
 ## Behavior
 
 - **Desktop:** `92%` width, capped at `1800px` (`2000px` on `>= 2560px` screens).
-- **Mobile (`<= 600px`):** `96%` width to prevent horizontal overflow.
 - **User prompts:** Capped at `min(70%–75%, 1200px)` so your own messages stay compact while AI replies, code blocks, and tables expand.
 - **Pure CSS:** Injected at `@run-at document-start` via `GM_addStyle` with no timers, DOM observers, or network requests.
 
 ## Troubleshooting
 
-- **Not taking effect:** Confirm you are on `v3.7+`, the script is enabled, and reload with `Ctrl + F5`.
+- **Not taking effect:** Confirm you are on `v3.8+`, the script is enabled, and reload with `Ctrl + F5`.
 - **Incognito / Private windows:** Enable **Allow in Incognito** for Tampermonkey in your browser's extension settings (`chrome://extensions/` or `edge://extensions/`).
 - **Site layout changed:** Open an issue at https://github.com/Dean-op/WiderWebLLM/issues and include the affected URL.
 
@@ -68,13 +67,12 @@ Hard-refresh (`Ctrl + F5`) any supported page after installing.
 ## 宽度策略
 
 - **常规桌面：** 宽度 `92%`，上限 `1800px`（`>= 2560px` 超宽屏上限 `2000px`）。
-- **窄屏 / 移动端（`<= 600px`）：** 宽度 `96%`，避免横向滚动。
 - **用户提问气泡：** 上限 `min(70%–75%, 1200px)`，AI 回复、代码块和表格全宽展开。
 - **纯 CSS 注入：** 在 `@run-at document-start` 注入静态样式，无定时器、无 DOM 监听、无网络请求。
 
 ## 常见问题
 
-- **没有生效：** 确认脚本为 `v3.7+` 且已启用，按 `Ctrl + F5` 强制刷新。
+- **没有生效：** 确认脚本为 `v3.8+` 且已启用，按 `Ctrl + F5` 强制刷新。
 - **无痕窗口无效：** 在扩展管理页（`chrome://extensions/` 或 `edge://extensions/`）为 Tampermonkey 开启「在无痕模式下允许」。
 - **页面改版导致失效：** 请在 https://github.com/Dean-op/WiderWebLLM/issues 提交 Issue，会尽快适配。
 

@@ -2,7 +2,7 @@
 // @name         Wider Gemini
 // @name:zh-CN   加宽 Gemini
 // @namespace    http://tampermonkey.net/
-// @version      3.7
+// @version      3.8
 // @description  Widen the content area on Gemini, ChatGPT, Yuanbao, Grok, DeepSeek and Qwen
 // @description:zh-CN  加宽 Gemini、ChatGPT、腾讯元宝、Grok、DeepSeek 和通义千问网页版的显示内容
 // @author       dean
@@ -311,7 +311,59 @@
             --content-max-width: ${CONFIG.max} !important;
         }
 
-        /* 主内容与消息气泡宽度 */
+        /* 新版 grok.com StyleX 布局变量（覆盖 #grok-page-content 上的宽度限制） */
+        :root,
+        [data-chat-width],
+        #grok-app-root,
+        #grok-content-area,
+        #grok-page-content {
+            --grok-page-max-width: calc(min(92cqw, calc(100cqw - 3rem), ${CONFIG.max}) + 2.25rem) !important;
+            --grok-table-max-width: ${CONFIG.max} !important;
+            --grok-v28sfo: min(92cqw, calc(100cqw - 3rem), ${CONFIG.max}) !important;
+            --grok-1wn715v: min(92cqw, calc(100cqw - 3rem), ${CONFIG.max}) !important;
+            --grok-36hsss: min(92cqw, calc(100cqw - 3rem), ${CONFIG.max}) !important;
+        }
+
+        /* 新版 grok.com 首页空对话输入区容器 */
+        #grok-content-area [data-empty-chat-hero] > div:has([data-composer]) {
+            width: ${CONFIG.width} !important;
+            max-width: ${CONFIG.max} !important;
+            margin-inline: auto !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 新版 grok.com 会话消息轮次与底部输入框（语义锚点，抗 StyleX 哈希变动） */
+        #grok-page-content div:has(> [role="article"]),
+        #grok-page-content div:has(> [data-message-bubble]),
+        #grok-page-content .grok--default-marker:has([role="article"], [data-message-bubble], [data-composer]) {
+            width: 100% !important;
+            max-width: min(92cqw, calc(100cqw - 3rem), ${CONFIG.max}) !important;
+            margin-inline: auto !important;
+            box-sizing: border-box !important;
+        }
+
+        #grok-page-content form[data-composer] {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        /* 新版 grok.com 用户气泡限制与 AI 回复正文全宽展开 */
+        #grok-page-content [data-testid="user-message"],
+        #grok-page-content [data-testid="user-message"][data-message-bubble] {
+            max-width: min(75%, ${CONFIG.promptMax}) !important;
+        }
+
+        #grok-page-content [role="article"]:not([data-testid="user-message"]) {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        #grok-page-content [role="article"]:not([data-testid="user-message"]) :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, pre, table) {
+            max-width: 100% !important;
+        }
+
+        /* 旧版 grok.com & x.com/i/grok 主内容与消息气泡宽度 */
         [class*="--content-max-width"],
         .max-w-\\[--content-max-width\\] {
             width: ${CONFIG.width} !important;
@@ -552,6 +604,24 @@
                 --bard-chat-window-content-width-default: ${CONFIG.ultraWideMax} !important;
             }
 
+            :root,
+            [data-chat-width],
+            #grok-app-root,
+            #grok-content-area,
+            #grok-page-content {
+                --grok-page-max-width: calc(min(92cqw, calc(100cqw - 3rem), ${CONFIG.ultraWideMax}) + 2.25rem) !important;
+                --grok-table-max-width: ${CONFIG.ultraWideMax} !important;
+                --grok-v28sfo: min(92cqw, calc(100cqw - 3rem), ${CONFIG.ultraWideMax}) !important;
+                --grok-1wn715v: min(92cqw, calc(100cqw - 3rem), ${CONFIG.ultraWideMax}) !important;
+                --grok-36hsss: min(92cqw, calc(100cqw - 3rem), ${CONFIG.ultraWideMax}) !important;
+            }
+
+            #grok-page-content div:has(> [role="article"]),
+            #grok-page-content div:has(> [data-message-bubble]),
+            #grok-page-content .grok--default-marker:has([role="article"], [data-message-bubble], [data-composer]) {
+                max-width: min(92cqw, calc(100cqw - 3rem), ${CONFIG.ultraWideMax}) !important;
+            }
+
             mat-sidenav-content,
             .input-area-container,
             .initial-input-area .initial-input-area-container,
@@ -578,6 +648,7 @@
             #web-mobile-root main[data-slot="conversation"] > div:has([data-web-mobile-conversation]),
             #web-mobile-root [data-slot="composer-replacement"],
             #web-mobile-root [data-slot="composer"] > div:has(form),
+            #grok-content-area [data-empty-chat-hero] > div:has([data-composer]),
             [class*="--content-max-width"],
             .max-w-\\[--content-max-width\\],
             .flex.flex-col.items-center > div:not([class*="absolute"]),
@@ -620,62 +691,6 @@
                 max-width: ${CONFIG.ultraWideMax} !important;
             }
         }
-
-        @media (max-width: 600px) {
-            mat-sidenav-content,
-            .input-area-container,
-            .initial-input-area .initial-input-area-container,
-            .bottom-bar-container,
-            .conversation-container > user-query,
-            .conversation-container model-response .md-content > :not(#_),
-            .conversation-container model-response .response-container-header,
-            .conversation-container model-response .response-footer,
-            .conversation-container model-response .response-container-footer,
-            .conversation-container model-response model-response-disclaimers,
-            [class*="--thread-content-max-width"],
-            [class*="--thread-max-width"],
-            form:has(#prompt-textarea),
-            main form,
-            #web-mobile-root main[data-slot="conversation"] > div:has([data-web-mobile-conversation]),
-            #web-mobile-root [data-slot="composer-replacement"],
-            #web-mobile-root [data-slot="composer"] > div:has(form),
-            [class*="--content-max-width"],
-            .max-w-\\[--content-max-width\\],
-            .flex.flex-col.items-center > div:not([class*="absolute"]),
-            [class*="chat-container"],
-            [class*="message-container"],
-            [class*="chat-content"],
-            [class*="mainContent"],
-            [class*="chat-input"],
-            [class*="input-container"],
-            [class*="composer-card"],
-            [style*="--dsh-chat-content-width"],
-            [style*="--message-list-max-width"],
-            div:has(> textarea[placeholder]),
-            .agent-dialogue__content--common__homepage,
-            .agent-chat__conv--agent-homepage-v2,
-            .agent-chat__list__content-wrapper,
-            .agent-chat__list__content,
-            .agent-dialogue__content--common__input__content,
-            .agent-dialogue__content--common__input-box,
-            .qwen-chat-message,
-            .message-input-wrapper,
-            .agent-mode-feedback-gate,
-            [class*="auto-center-wrapper"],
-            [class*="guideContainer"] {
-                width: 96% !important;
-            }
-
-            main section,
-            main article,
-            [data-testid^="conversation-turn-"] {
-                padding-inline: 12px !important;
-            }
-
-            #web-mobile-root [data-assistant-markdown] section[dir] {
-                padding-inline: 0 !important;
-            }
-        }
     `;
 
     try {
@@ -686,7 +701,7 @@
             style.textContent = customCSS;
             (document.head || document.documentElement).appendChild(style);
         }
-        console.log('Wider Gemini v3.7 applied.');
+        console.log('Wider Gemini v3.8 applied.');
     } catch (e) {
         console.error('Wider Gemini script error:', e);
     }

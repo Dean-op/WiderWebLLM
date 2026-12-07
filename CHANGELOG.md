@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8] - 2026-12-07
+
+- 适配新版 Grok（`grok.com`）StyleX（`grok-*`）前端架构，修复旧版 `--content-max-width` 规则失效的问题。
+- 在 `#grok-app-root`、`#grok-content-area`、`#grok-page-content` 上覆写 `--grok-page-max-width`、`--grok-table-max-width` 及 `--grok-v28sfo` 等容器宽度变量。
+- 通过 `[data-empty-chat-hero]`、`[data-composer]`、`[role="article"]`、`[data-message-bubble]` 等语义锚点加宽首页输入框、会话轮次、表格与回复正文，并支持超宽屏（≥2560px）。
+- 移除不再需要的移动端（`<= 600px`）媒体查询规则，聚焦桌面端场景。
+
 ## [3.7] - 2026-11-24
 
 - 修复 ChatGPT 未登录 / 无痕模式下脚本失效的问题：适配新版无痕/未登录端（`unauth-mweb` `#web-mobile-root` StyleX 架构）的 `main[data-slot="conversation"]`、`[data-web-mobile-conversation]`、`[data-assistant-markdown]` 与 `[data-slot="composer-replacement"]`。
