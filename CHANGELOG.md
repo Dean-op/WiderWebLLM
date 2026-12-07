@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9] - 2026-12-07
+
+- 新增 Claude（`claude.ai`）网页版适配。
+- 针对对话列 `main[data-testid="chat-column"]` 内的 `[data-testid="transcript-row"]`、`.shell-turn`、`.among-rows` 解除 `768px` 宽度上限，并展开 `[data-testid="assistant-message"]`、`.prose`、`.standard-markdown` 正文、代码块与表格。
+- 限制用户提问气泡 `[class*="group/bubble"]:has([data-testid="user-message"])` 最大宽度，保持右对齐与紧凑阅读体验。
+- 适配底部与新建页输入框 `#dock > form` / `fieldset`（不破坏输入框内左右按钮栏），兼容 Artifacts 分屏布局与超宽屏（≥2560px）。
+
 ## [3.8] - 2026-12-07
 
 - 适配新版 Grok（`grok.com`）StyleX（`grok-*`）前端架构，修复旧版 `--content-max-width` 规则失效的问题。

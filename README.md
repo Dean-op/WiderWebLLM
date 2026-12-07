@@ -21,6 +21,7 @@ Hard-refresh (`Ctrl + F5`) any supported page after installing.
 | :--- | :--- | :--- |
 | **Gemini** | `gemini.google.com` | Logged-in & guest, Markdown body, compact tables |
 | **ChatGPT** | `chatgpt.com`, `chat.openai.com` | Logged-in (Tailwind v4) & guest/incognito (`#web-mobile-root`) |
+| **Claude** | `claude.ai` | Conversation stream, Markdown, composer & Artifacts split-view |
 | **DeepSeek** | `chat.deepseek.com` | Conversation stream, `.ds-markdown`, composer |
 | **Grok** | `grok.com`, `x.com/i/grok` | Standalone site & X embedded view |
 | **Qwen** | `chat.qwen.ai`, `chat.qwenlm.ai`, `qianwen.com`, `tongyi.aliyun.com`, `tongyi.com` | International & domestic editions |
@@ -34,7 +35,7 @@ Hard-refresh (`Ctrl + F5`) any supported page after installing.
 
 ## Troubleshooting
 
-- **Not taking effect:** Confirm you are on `v3.8+`, the script is enabled, and reload with `Ctrl + F5`.
+- **Not taking effect:** Confirm you are on `v3.9+`, the script is enabled, and reload with `Ctrl + F5`.
 - **Incognito / Private windows:** Enable **Allow in Incognito** for Tampermonkey in your browser's extension settings (`chrome://extensions/` or `edge://extensions/`).
 - **Site layout changed:** Open an issue at https://github.com/Dean-op/WiderWebLLM/issues and include the affected URL.
 
@@ -59,6 +60,7 @@ Hard-refresh (`Ctrl + F5`) any supported page after installing.
 | :--- | :--- | :--- |
 | **Gemini** | `gemini.google.com` | 登录态与访客态、正文、新版表格 |
 | **ChatGPT** | `chatgpt.com`、`chat.openai.com` | 登录态（Tailwind v4）与未登录/无痕态（`#web-mobile-root`） |
+| **Claude** | `claude.ai` | 对话流、Markdown 正文、输入框与 Artifacts 分屏 |
 | **DeepSeek** | `chat.deepseek.com` | 对话流、`.ds-markdown`、输入框 |
 | **Grok** | `grok.com`、`x.com/i/grok` | 独立站与 X 内嵌页 |
 | **通义千问 (Qwen)** | `chat.qwen.ai`、`chat.qwenlm.ai`、`qianwen.com`、`tongyi.aliyun.com`、`tongyi.com` | 国际版与国内版 |
@@ -72,7 +74,7 @@ Hard-refresh (`Ctrl + F5`) any supported page after installing.
 
 ## 常见问题
 
-- **没有生效：** 确认脚本为 `v3.8+` 且已启用，按 `Ctrl + F5` 强制刷新。
+- **没有生效：** 确认脚本为 `v3.9+` 且已启用，按 `Ctrl + F5` 强制刷新。
 - **无痕窗口无效：** 在扩展管理页（`chrome://extensions/` 或 `edge://extensions/`）为 Tampermonkey 开启「在无痕模式下允许」。
 - **页面改版导致失效：** 请在 https://github.com/Dean-op/WiderWebLLM/issues 提交 Issue，会尽快适配。
 

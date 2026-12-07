@@ -2,13 +2,14 @@
 // @name         Wider Gemini
 // @name:zh-CN   加宽 Gemini
 // @namespace    http://tampermonkey.net/
-// @version      3.8
-// @description  Widen the content area on Gemini, ChatGPT, Yuanbao, Grok, DeepSeek and Qwen
-// @description:zh-CN  加宽 Gemini、ChatGPT、腾讯元宝、Grok、DeepSeek 和通义千问网页版的显示内容
+// @version      3.9
+// @description  Widen the content area on Gemini, ChatGPT, Claude, Yuanbao, Grok, DeepSeek and Qwen
+// @description:zh-CN  加宽 Gemini、ChatGPT、Claude、腾讯元宝、Grok、DeepSeek 和通义千问网页版的显示内容
 // @author       dean
 // @match        https://gemini.google.com/*
 // @match        https://chatgpt.com/*
 // @match        https://chat.openai.com/*
+// @match        https://claude.ai/*
 // @match        https://yuanbao.tencent.com/*
 // @match        https://grok.com/*
 // @match        https://x.com/i/grok*
@@ -584,6 +585,60 @@
             box-sizing: border-box !important;
         }
 
+        /* ------------------------------
+         * Claude (claude.ai)
+         * ------------------------------ */
+        main[data-testid="chat-column"] [data-testid="transcript-row"],
+        main[data-testid="chat-column"] .shell-turn,
+        main[data-testid="chat-column"] .among-rows {
+            width: ${CONFIG.width} !important;
+            max-width: ${CONFIG.max} !important;
+            margin-inline: auto !important;
+            box-sizing: border-box !important;
+        }
+
+        main[data-testid="chat-column"] [data-testid="transcript-row"] > article,
+        main[data-testid="chat-column"] .shell-turn > article,
+        main[data-testid="chat-column"] [data-testid="assistant-message"],
+        main[data-testid="chat-column"] [data-testid="assistant-message"] .prose,
+        main[data-testid="chat-column"] [data-testid="assistant-message"] .standard-markdown {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        main[data-testid="chat-column"] .standard-markdown :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, pre, table) {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        main[data-testid="chat-column"] [class*="group/bubble"]:has([data-testid="user-message"]) {
+            max-width: min(75%, ${CONFIG.promptMax}) !important;
+        }
+
+        main#main-content div:has(> form [data-testid="chat-input"]) {
+            max-width: none !important;
+        }
+
+        main[data-testid="chat-column"] #dock > form,
+        main#main-content form:has([data-testid="chat-input"]) {
+            grid-column: 1 / -1 !important;
+            width: ${CONFIG.width} !important;
+            max-width: ${CONFIG.max} !important;
+            margin-inline: auto !important;
+            box-sizing: border-box !important;
+        }
+
+        main[data-testid="chat-column"] #dock > form > fieldset,
+        main[data-testid="chat-column"] #dock > form > fieldset > div,
+        main#main-content form:has([data-testid="chat-input"]) > fieldset,
+        main#main-content form:has([data-testid="chat-input"]) > fieldset > div {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
         @media (min-width: 2560px) {
             :root,
             body,
@@ -687,7 +742,12 @@
             .pct__header .message-input-wrapper,
             [class*="auto-center-wrapper"],
             [class*="guideContainer"],
-            [class*="main-area-content"] {
+            [class*="main-area-content"],
+            main[data-testid="chat-column"] [data-testid="transcript-row"],
+            main[data-testid="chat-column"] .shell-turn,
+            main[data-testid="chat-column"] .among-rows,
+            main[data-testid="chat-column"] #dock > form,
+            main#main-content form:has([data-testid="chat-input"]) {
                 max-width: ${CONFIG.ultraWideMax} !important;
             }
         }
@@ -701,7 +761,7 @@
             style.textContent = customCSS;
             (document.head || document.documentElement).appendChild(style);
         }
-        console.log('Wider Gemini v3.8 applied.');
+        console.log('Wider Gemini v3.9 applied.');
     } catch (e) {
         console.error('Wider Gemini script error:', e);
     }
